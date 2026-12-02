@@ -106,7 +106,7 @@ function apg_free_shipping_dame_ruta_local( $url ) {
  */
 if ( ! function_exists( 'apg_free_shipping_dame_tamano_icono' ) ) {
 function apg_free_shipping_dame_tamano_icono( $icon_url ) {
-    $cache_key  = 'apg_shipping_tamano_' . md5( $icon_url );
+    $cache_key  = 'apg_free_shipping_tamano_' . md5( $icon_url );
     $tamano     = get_transient( $cache_key );
 
     if ( is_array( $tamano ) && isset( $tamano[ 0 ], $tamano[ 1 ] ) ) {
@@ -162,7 +162,7 @@ function apg_free_shipping_icono( $etiqueta, $metodo ) {
 
     // Variables.
     $instance_id = $metodo->instance_id;
-    $cache_key   = "apg_shipping_icono_{$instance_id}";
+    $cache_key   = "apg_free_shipping_icono_{$instance_id}";
     
     // Intenta obtener desde caché.
     $etiqueta_cacheada  = get_transient( $cache_key );
@@ -318,15 +318,15 @@ function apg_free_shipping_toma_de_datos() {
 
     // Obtiene los métodos de pago.
     try {
-        $medios_de_pago = get_transient( 'apg_shipping_metodos_de_pago' );
+        $medios_de_pago = get_transient( 'apg_free_shipping_metodos_de_pago' );
         if ( empty( $apg_free_shipping_loading_shipping_methods ) && ( false === $medios_de_pago || ! is_array( $medios_de_pago ) || empty( $medios_de_pago ) ) ) {
             $medios_de_pago = apg_free_shipping_dame_pasarelas_activas();
 
-            set_transient( 'apg_shipping_metodos_de_pago', $medios_de_pago, 30 * DAY_IN_SECONDS ); // Guarda la caché durante un mes.
+            set_transient( 'apg_free_shipping_metodos_de_pago', $medios_de_pago, 30 * DAY_IN_SECONDS ); // Guarda la caché durante un mes.
         }
 
         // Obtiene las zonas de envío.
-        $zonas_de_envio = get_transient( 'apg_shipping_zonas_de_envio' );
+        $zonas_de_envio = get_transient( 'apg_free_shipping_zonas_de_envio' );
         if ( false === $zonas_de_envio ) {
             $zonas_de_envio = [];
             foreach ( WC_Shipping_Zones::get_zones() as $zona ) {
@@ -347,7 +347,7 @@ function apg_free_shipping_toma_de_datos() {
                 ];
             }
 
-            set_transient( 'apg_shipping_zonas_de_envio', $zonas_de_envio, 30 * DAY_IN_SECONDS ); // Guarda la caché durante un mes.
+            set_transient( 'apg_free_shipping_zonas_de_envio', $zonas_de_envio, 30 * DAY_IN_SECONDS ); // Guarda la caché durante un mes.
         }
     } finally {
         $apg_free_shipping_collecting_data = false;
@@ -394,7 +394,8 @@ function apg_free_shipping_gestiona_envios( $envios ) {
         $id = explode( ':', sanitize_text_field( wp_unslash( $_POST[ 'shipping_method' ][ 0 ] ) ) );
     }
 
-    if ( ! isset( $id[ 1 ] ) ) {
+    // Sólo si el método elegido es de este plugin: con WC - APG Weight Shipping activo, el suyo no se toca.
+    if ( ! isset( $id[ 1 ] ) || 'apg_free_shipping' !== $id[ 0 ] ) {
         return $envios;
     }
 
@@ -442,7 +443,8 @@ function apg_free_shipping_dame_configuracion() {
         return [];
     }
 
-    if ( empty( $id[ 1 ] ) ) {
+    // Sólo si el método elegido es de este plugin: con WC - APG Weight Shipping activo, el suyo no se toca.
+    if ( empty( $id[ 1 ] ) || 'apg_free_shipping' !== $id[ 0 ] ) {
         return [];
     }
 
@@ -467,7 +469,7 @@ function apg_free_shipping_borra_cache_icono_dinamico( $option, $old_value, $val
 		// Extrae el instance_id desde la opción.
 		if ( preg_match( '/woocommerce_apg_free_shipping_(\d+)_settings/', $option, $matches ) ) {
 			$instance_id = $matches[ 1 ];
-			$cache_key   = "apg_shipping_icono_{$instance_id}";
+			$cache_key   = "apg_free_shipping_icono_{$instance_id}";
 			delete_transient( $cache_key );
 		}
 	}
@@ -484,10 +486,10 @@ add_action( 'updated_option', 'apg_free_shipping_borra_cache_icono_dinamico', 10
  */
 function apg_free_shipping_borra_cache_taxonomias_producto( $term_id, $tt_id, $taxonomy ) {
 	if ( in_array( $taxonomy, [ 'product_cat', 'product_tag' ], true ) ) {
-		delete_transient( 'apg_shipping_' . $taxonomy );
+		delete_transient( 'apg_free_shipping_' . $taxonomy );
 	} elseif ( 0 === strpos( (string) $taxonomy, 'pa_' ) ) {
 		// Los valores (términos) de un atributo forman parte de la caché de atributos.
-		delete_transient( 'apg_shipping_atributos' );
+		delete_transient( 'apg_free_shipping_atributos' );
 	}
 }
 add_action( 'created_term', 'apg_free_shipping_borra_cache_taxonomias_producto', 10, 3 );
@@ -500,7 +502,7 @@ add_action( 'delete_term', 'apg_free_shipping_borra_cache_taxonomias_producto', 
  * @return void
  */
 function apg_free_shipping_borra_cache_clases_envio() {
-	delete_transient( 'apg_shipping_clases_envio' );
+	delete_transient( 'apg_free_shipping_clases_envio' );
 }
 add_action( 'woocommerce_shipping_classes_save_class', 'apg_free_shipping_borra_cache_clases_envio' );
 add_action( 'woocommerce_shipping_classes_delete_class', 'apg_free_shipping_borra_cache_clases_envio' );
@@ -511,7 +513,7 @@ add_action( 'woocommerce_shipping_classes_delete_class', 'apg_free_shipping_borr
  * @return void
  */
 function apg_free_shipping_borra_cache_roles_usuario() {
-	delete_transient( 'apg_shipping_roles_usuario' );
+	delete_transient( 'apg_free_shipping_roles_usuario' );
 }
 add_action( 'profile_update', 'apg_free_shipping_borra_cache_roles_usuario' );
 add_action( 'user_register', 'apg_free_shipping_borra_cache_roles_usuario' );
@@ -525,7 +527,7 @@ add_action( 'deactivated_plugin', 'apg_free_shipping_borra_cache_roles_usuario' 
  * @return void
  */
 function apg_free_shipping_borra_cache_metodos_pago() {
-	delete_transient( 'apg_shipping_metodos_de_pago' );
+	delete_transient( 'apg_free_shipping_metodos_de_pago' );
 }
 add_action( 'update_option_woocommerce_gateway_order', 'apg_free_shipping_borra_cache_metodos_pago' );
 add_action( 'woocommerce_update_options_payment_gateways', 'apg_free_shipping_borra_cache_metodos_pago' );
@@ -543,7 +545,7 @@ add_action( 'woocommerce_update_options_payment_gateways', 'apg_free_shipping_bo
 function apg_free_shipping_borra_cache_envios() {
 	global $wpdb;
 
-	delete_transient( 'apg_shipping_zonas_de_envio' );
+	delete_transient( 'apg_free_shipping_zonas_de_envio' );
 
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- No existe una función alternativa en WooCommerce
 	$instancias = $wpdb->get_col( "SELECT instance_id FROM {$wpdb->prefix}woocommerce_shipping_zone_methods;" );
@@ -551,9 +553,9 @@ function apg_free_shipping_borra_cache_envios() {
 	if ( ! empty( $instancias ) ) {
 		foreach ( $instancias as $instancia ) {
 			$instancia = absint( $instancia );
-			delete_transient( 'apg_shipping_metodos_envio_' . $instancia );
-			wp_cache_delete( 'apg_zone_' . $instancia, 'apg_shipping' );
-			wp_cache_delete( 'apg_metodo_' . $instancia, 'apg_shipping' );
+			delete_transient( 'apg_free_shipping_metodos_envio_' . $instancia );
+			wp_cache_delete( 'apg_zone_' . $instancia, 'apg_free_shipping' );
+			wp_cache_delete( 'apg_metodo_' . $instancia, 'apg_free_shipping' );
 		}
 	}
 }
@@ -569,7 +571,7 @@ add_action( 'woocommerce_delete_shipping_zone', 'apg_free_shipping_borra_cache_e
  * @return void
  */
 function apg_free_shipping_borra_cache_atributos() {
-	delete_transient( 'apg_shipping_atributos' );
+	delete_transient( 'apg_free_shipping_atributos' );
 }
 add_action( 'woocommerce_attribute_added', 'apg_free_shipping_borra_cache_atributos', 10 );
 add_action( 'woocommerce_attribute_updated', 'apg_free_shipping_borra_cache_atributos', 10 );
@@ -679,3 +681,159 @@ function apg_free_shipping_ajax_search_terms() {
     apg_free_shipping_ajax_json( [ 'results' => $results, 'pagination' => [ 'more' => count( $terms ) === $per ] ] );
 }
 add_action( 'wp_ajax_apg_free_shipping_search_terms', 'apg_free_shipping_ajax_search_terms' );
+
+/**
+ * Devuelve el aviso de «te faltan X para el envío gratis» para el carrito actual.
+ *
+ * Busca los métodos de este plugin de la zona que corresponde al primer paquete del carrito y,
+ * entre los que tienen el aviso activado, se queda con el que pide menos para llegar al mínimo.
+ * La evaluación es la misma que decide si el envío gratis aparece (apg_free_shipping_evalua()),
+ * así que el aviso desaparece justo cuando el método se muestra. No hay aviso si cualquier
+ * método gratuito de la zona ya está disponible, ni si lo que lo impide no es el importe.
+ *
+ * @return string HTML del aviso, o cadena vacía si no hay nada que decir.
+ */
+function apg_free_shipping_dame_aviso() {
+    if ( ! function_exists( 'WC' ) || ! WC()->cart || WC()->cart->is_empty() || ! WC()->cart->needs_shipping() || ! class_exists( 'WC_Shipping_Zones' ) ) {
+        return '';
+    }
+
+    $paquetes = WC()->cart->get_shipping_packages();
+    $paquete  = is_array( $paquetes ) ? reset( $paquetes ) : false;
+    if ( empty( $paquete ) ) {
+        return '';
+    }
+
+    $zona   = WC_Shipping_Zones::get_zone_matching_package( $paquete );
+    $falta  = 0.0;
+    $metodo = null;
+    foreach ( $zona->get_shipping_methods( true ) as $candidato ) {
+        if ( ! $candidato instanceof WC_apg_free_shipping ) {
+            continue;
+        }
+
+        $estado = $candidato->apg_free_shipping_evalua( $paquete );
+        if ( $estado[ 'habilitado' ] ) {
+            return ''; // El envío ya es gratis.
+        }
+
+        if ( 'yes' === $candidato->aviso && $estado[ 'falta' ] > 0 && ( ! $metodo || $estado[ 'falta' ] < $falta ) ) {
+            $falta  = $estado[ 'falta' ];
+            $metodo = $candidato;
+        }
+    }
+
+    if ( ! $metodo ) {
+        return '';
+    }
+
+    $texto  = trim( (string) $metodo->aviso_texto );
+    if ( '' === $texto ) {
+        // translators: {amount} is a placeholder that must be kept as it is.
+        $texto  = __( 'Add {amount} more to your order to get free shipping!', 'woocommerce-apg-free-postcodestatecountry-shipping' );
+    }
+
+    // El texto lo escribe el administrador y puede llevar formato; los importes se insertan después
+    // de limpiarlo, ya con el marcado de wc_price().
+    $aviso  = str_replace(
+        [ '{amount}', '{minimum}' ],
+        [ wc_price( $falta ), wc_price( (float) $metodo->importe_minimo ) ],
+        wp_kses_post( $texto )
+    );
+
+    /**
+     * Filtra el aviso de «te faltan X para el envío gratis» antes de mostrarlo.
+     *
+     * @param string               $aviso  HTML del aviso. Cadena vacía para no mostrar nada.
+     * @param float                $falta  Importe que falta para llegar al mínimo.
+     * @param WC_apg_free_shipping $metodo Método de envío que ha generado el aviso.
+     */
+    // Se vuelve a limpiar tras el filtro: en los bloques este HTML se inserta tal cual en la página.
+    return wp_kses_post( (string) apply_filters( 'apg_free_shipping_notice', $aviso, $falta, $metodo ) );
+}
+
+/**
+ * Muestra el aviso en el carrito clásico (shortcode).
+ *
+ * Se imprime como un aviso más de WooCommerce: al cambiar cantidades, cart.js trae la página nueva
+ * y repinta los avisos que encuentra en ella, así que el importe se actualiza sin recargar.
+ *
+ * @return void
+ */
+function apg_free_shipping_aviso_carrito() {
+    $aviso = apg_free_shipping_dame_aviso();
+    if ( '' !== $aviso ) {
+        wc_print_notice( $aviso, 'notice' );
+    }
+}
+add_action( 'woocommerce_before_cart', 'apg_free_shipping_aviso_carrito', 15 );
+
+/**
+ * Pinta la caja del aviso del checkout clásico (shortcode).
+ *
+ * @return string
+ */
+function apg_free_shipping_caja_aviso_checkout() {
+    $aviso = apg_free_shipping_dame_aviso();
+
+    return '<div class="apg-free-shipping-aviso-checkout">' . ( '' !== $aviso ? wc_print_notice( $aviso, 'notice', [], true ) : '' ) . '</div>';
+}
+
+/**
+ * Muestra el aviso en el checkout clásico. La caja se pinta siempre, aunque vaya vacía, para que
+ * el fragmento de apg_free_shipping_fragmento_checkout() tenga dónde caer.
+ *
+ * @return void
+ */
+function apg_free_shipping_aviso_checkout() {
+    echo wp_kses_post( apg_free_shipping_caja_aviso_checkout() );
+}
+add_action( 'woocommerce_before_checkout_form', 'apg_free_shipping_aviso_checkout', 11 );
+
+/**
+ * Repinta el aviso del checkout clásico cada vez que WooCommerce recalcula el pedido (cambio de
+ * dirección, de método de envío o de cupón), que es cuando puede cambiar lo que falta.
+ *
+ * @param array $fragmentos Fragmentos que devuelve update_order_review.
+ * @return array
+ */
+function apg_free_shipping_fragmento_checkout( $fragmentos ) {
+    $fragmentos[ '.apg-free-shipping-aviso-checkout' ] = apg_free_shipping_caja_aviso_checkout();
+
+    return $fragmentos;
+}
+add_filter( 'woocommerce_update_order_review_fragments', 'apg_free_shipping_fragmento_checkout' );
+
+/**
+ * Publica el aviso en la respuesta del carrito de la Store API, que es de donde leen los bloques
+ * de carrito y de pago. Así se recalcula con cada cambio del carrito sin peticiones propias.
+ *
+ * @return void
+ */
+function apg_free_shipping_registra_datos_store_api() {
+    if ( ! function_exists( 'woocommerce_store_api_register_endpoint_data' ) || ! class_exists( '\Automattic\WooCommerce\StoreApi\Schemas\V1\CartSchema' ) ) {
+        return;
+    }
+
+    woocommerce_store_api_register_endpoint_data(
+        [
+            'endpoint'        => \Automattic\WooCommerce\StoreApi\Schemas\V1\CartSchema::IDENTIFIER,
+            'namespace'       => 'apg_free_shipping',
+            'data_callback'   => function() {
+                return [ 'aviso' => apg_free_shipping_dame_aviso() ];
+            },
+            'schema_callback' => function() {
+                return [
+                    'aviso' => [
+                        'description' => __( 'Notice with the amount left to get free shipping.', 'woocommerce-apg-free-postcodestatecountry-shipping' ),
+                        'type'        => 'string',
+                        'context'     => [ 'view', 'edit' ],
+                        'readonly'    => true,
+                    ],
+                ];
+            },
+            'schema_type'     => ARRAY_A,
+        ]
+    );
+}
+add_action( 'woocommerce_blocks_loaded', 'apg_free_shipping_registra_datos_store_api' );

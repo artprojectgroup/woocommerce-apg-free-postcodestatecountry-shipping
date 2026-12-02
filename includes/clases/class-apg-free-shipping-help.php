@@ -135,6 +135,8 @@ class APG_Free_Shipping_Help {
 					__( 'Minimum Order Amount', 'woocommerce-apg-free-postcodestatecountry-shipping' )      => __( 'how much the customer has to spend. It only counts when the condition above asks for an amount.', 'woocommerce-apg-free-postcodestatecountry-shipping' ),
 					__( 'Including taxes', 'woocommerce-apg-free-postcodestatecountry-shipping' )           => __( 'whether that amount is compared against the total with taxes or without them. Unticked, which is how it comes, taxes are left out.', 'woocommerce-apg-free-postcodestatecountry-shipping' ),
 					__( 'No shipping (Max. weight)', 'woocommerce-apg-free-postcodestatecountry-shipping' ) => __( 'a weight above which shipping stops being free, however much the order costs. Leave it at zero to switch it off.', 'woocommerce-apg-free-postcodestatecountry-shipping' ),
+					__( 'Free shipping notice', 'woocommerce-apg-free-postcodestatecountry-shipping' )      => __( 'tells the customer, in the cart and at checkout, how much is left to reach the minimum amount. It goes away as soon as shipping is free, and it is not shown when something else, such as an exclusion or the maximum weight, prevents it.', 'woocommerce-apg-free-postcodestatecountry-shipping' ),
+					__( 'Notice text', 'woocommerce-apg-free-postcodestatecountry-shipping' )               => __( 'what the notice says. {amount} is replaced with the amount left and {minimum} with the minimum order amount.', 'woocommerce-apg-free-postcodestatecountry-shipping' ),
 				),
 			),
 

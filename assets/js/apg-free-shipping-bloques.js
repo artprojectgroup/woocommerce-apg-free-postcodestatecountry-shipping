@@ -41,7 +41,7 @@ jQuery(function($) {
             
             $label.attr('data-apg-cargado', '1');
 
-			$.post(apg_shipping.ajax_url, {
+			$.post(apg_free_shipping_bloques.ajax_url, {
 				action: 'apg_free_shipping_ajax_datos',
 				metodo: valor
 			}, function(res) {

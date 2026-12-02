@@ -5,9 +5,9 @@ Tags: WooCommerce, Shipping, Free Shipping
 Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.12.1
+Stable tag: 3.13.0
 WC requires at least: 5.6
-WC tested up to: 11.2.1
+WC tested up to: 11.3.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -23,6 +23,7 @@ Add to WooCommerce a free shipping based on postcode, state (province), country 
 = Features =
 * Fully compatible with the Cart and Checkout blocks from the WordPress block editor.
 * You can require a minimum and/or a valid free shipping coupon.
+* You can tell the customer, in the cart and at checkout, how much is left to get free shipping, with your own text.
 * You can exclude by maximum weight.
 * You can exclude product categories.
 * You can exclude product tags.
@@ -37,6 +38,7 @@ Add to WooCommerce a free shipping based on postcode, state (province), country 
 * You can show the estimated delivery time.
 * You can modify the shipping method title with the `apg_free_shipping_label` filter.
 * You can modify the shipping method label using the `apg_free_shipping_final_label` filter.
+* You can modify the free shipping notice with the `apg_free_shipping_notice` filter.
 * You can remove the previous text of the estimated delivery time with the `apg_free_shipping_delivery` filter.
 * You can hide the rest of shipping if free shipping is available.
 * Fully compatible with [WPML](https://wpml.org/?aid=80296&affiliate_key=m66Ss5ps0xoS) plugin.
@@ -94,6 +96,12 @@ If you need help to configuring or installing **WC - APG Free Shipping**, **Art 
 2. Screenshot of WC - APG Free Shipping. APG Free Shipping Tab.
 
 == Changelog ==
+= 3.13.0 =
+* New notice that tells the customer how much is left to get free shipping, in the cart and at checkout (blocks and shortcodes), with a configurable text and the `apg_free_shipping_notice` filter. Off by default.
+* Fixed the exclusion by attributes: it could stop the cart with a fatal error on simple products, did nothing with attributes whose name has hyphens, and ignored the attributes of variable products that are not used for variations.
+* The exclusion by attributes now works in stores translated with WPML or Polylang, whatever the language of the customer and of the settings.
+* The exclusions by role, category, tag, attribute and shipping class now follow the same logic as WC - APG Weight Shipping, in a copy of their own: with both plugins active, neither touches the code, cache or settings of the other, and uninstalling this one no longer clears the cache of the other.
+* Compatible with WooCommerce 11.3.1.
 = 3.12.1 =
 * The links to the website, the documentation, the donation and the support now open in the language of whoever is looking at the screen.
 = 3.12.0 =

@@ -11,10 +11,10 @@ Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.4
 
-Stable tag: 3.12.1
+Stable tag: 3.13.0
 WC requires at least: 5.6
 
-WC tested up to: 11.2.1
+WC tested up to: 11.3.1
 License: GPLv3 or later
 
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -33,6 +33,7 @@ Añade a WooCommerce un envío gratuito basado en el código postal, provincia (
 
 - Totalmente compatible con los bloques Carrito y Bloque de Finalizar compra del editor de bloques de WordPress.
 - Puedes requerir un importe mínimo y/o un cupón válido de gastos de envío gratuitos.
+- Puedes decirle al cliente, en el carrito y en el pago, cuánto le falta para el envío gratuito, con tu propio texto.
 - Puedes excluir por peso máximo.
 - Puedes excluir categorías de producto.
 - Puedes excluir etiquetas de producto.
@@ -47,6 +48,7 @@ Añade a WooCommerce un envío gratuito basado en el código postal, provincia (
 - Puedes mostrar el tiempo estimado de entrega.
 - Puedes modificar el título del método de envío con el filtro `apg_free_shipping_label`.
 - Puedes modificar la etiqueta del método de envío con el filtro `apg_free_shipping_final_label`.
+- Puedes modificar el aviso de envío gratuito con el filtro `apg_free_shipping_notice`.
 - Puedes eliminar el texto previo del tiempo estimado de entrega con el filtro `apg_free_shipping_delivery`.
 - Puedes ocultar el resto de gastos de envío al estar disponible el gasto de envío gratuito configurado.
 - Totalmente compatible con el plugin [WPML](https://wpml.org/?aid=80296&affiliate_key=m66Ss5ps0xoS).
@@ -113,6 +115,13 @@ Si necesitas ayuda para configurar o instalar **WC - APG Free Shipping**, **Art 
 _En ningún caso **Art Project Group** proporciona ningún tipo de soporte técnico gratuito._
 
 ## Changelog
+
+### 3.13.0
+- Nuevo aviso que le dice al cliente cuánto le falta para el envío gratuito, en el carrito y en el pago (bloques y shortcodes), con texto configurable y el filtro `apg_free_shipping_notice`. Desactivado por defecto.
+- Corregida la exclusión por atributos: podía parar el carrito con un error fatal en productos simples, no hacía nada con atributos cuyo nombre lleva guiones e ignoraba los atributos de los productos variables que no se usan para variaciones.
+- La exclusión por atributos funciona ya en tiendas traducidas con WPML o Polylang, sea cual sea el idioma del cliente y el de los ajustes.
+- Las exclusiones por rol, categoría, etiqueta, atributo y clase de envío siguen ya la misma lógica que WC - APG Weight Shipping, en una copia propia: con los dos plugins activos, ninguno toca el código, la caché ni los ajustes del otro, y desinstalar éste ya no vacía la caché del otro.
+- Compatible con WooCommerce 11.3.1.
 
 ### 3.12.1
 - Los enlaces a la web, a la documentación, a la donación y al soporte se abren en el idioma de quien mira la pantalla.

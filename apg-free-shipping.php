@@ -2,7 +2,7 @@
 /*
 Plugin Name: WC - APG Free Shipping
 Requires Plugins: woocommerce
-Version: 3.12.1
+Version: 3.13.0
 Plugin URI: https://wordpress.org/plugins/woocommerce-apg-free-postcodestatecountry-shipping/
 Description: Add to WooCommerce a free shipping based on the order postcode, province (state) and country of customer's address and a minimum order amount and/or a valid free shipping coupon. Created from <a href="https://profiles.wordpress.org/artprojectgroup/" target="_blank">Art Project Group</a> <a href="https://wordpress.org/plugins/woocommerce-apg-weight-and-postcodestatecountry-shipping/" target="_blank"><strong>WC - APG Weight Shipping</strong></a> plugin and the original WC_Shipping_Free_Shipping class from <a href="https://wordpress.org/plugins/woocommerce/" target="_blank"><strong>WooCommerce - excelling eCommerce</strong></a>.
 Author URI: https://artprojectgroup.es/
@@ -11,9 +11,8 @@ License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Requires at least: 5.7
 Requires PHP: 7.4
-Tested up to: 7.2
 WC requires at least: 5.6
-WC tested up to: 11.2.1
+WC tested up to: 11.3.1
 Text Domain: woocommerce-apg-free-postcodestatecountry-shipping
 Domain Path: /languages
  */
@@ -38,10 +37,13 @@ define( 'DIRECCION_apg_free_shipping', plugin_basename( __FILE__ ) );
  * Constante con la versión actual del plugin.
  * @var string
  */
-define( 'VERSION_apg_free_shipping', '3.12.1' );
+define( 'VERSION_apg_free_shipping', '3.13.0' );
 
 // Funciones generales de APG.
 include_once __DIR__ . '/includes/admin/funciones-apg.php';
+
+// Librería de exclusiones: la misma lógica que WC - APG Weight Shipping, en una copia propia.
+include_once __DIR__ . '/includes/libreria/class-apg-free-shipping-exclusiones.php';
 
 // ¿Está activo WooCommerce?.
 include_once( ABSPATH . 'wp-admin/includes/plugin.php' );
@@ -161,6 +163,8 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
 					'muestra_icono',
 					'entrega',
 					'muestra',
+					'aviso',
+					'aviso_texto',
 				];
 				$campos[] = 'impuestos';
 				foreach ( $campos as $campo ) {
@@ -264,6 +268,8 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
                     'entrega'             => [ 'type' => 'text', 'default' => '' ],
                     'precio'              => [ 'type' => 'checkbox', 'default' => 'no' ],
                     'muestra'             => [ 'type' => 'checkbox', 'default' => 'no' ],
+                    'aviso'               => [ 'type' => 'checkbox', 'default' => 'no' ],
+                    'aviso_texto'         => [ 'type' => 'text', 'default' => '' ],
                     'impuestos'           => [ 'type' => 'checkbox', 'default' => 'no' ],
                     'debug'               => [ 'type' => 'checkbox', 'default' => 'no' ],
                 ];
@@ -464,7 +470,7 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
 
                 // Tipo de taxonomía.
                 $taxonomy   = ( $tipo === 'categorias_de_producto' ) ? 'product_cat' : 'product_tag';
-                $transient  = 'apg_shipping_' . $taxonomy;
+                $transient  = 'apg_free_shipping_' . $taxonomy;
 
                 // Obtiene las taxonomías desde la caché.
                 $this->{$tipo}  = get_transient( $transient );
@@ -502,7 +508,7 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
              */
 			public function apg_free_shipping_dame_clases_de_envio() {
                 // Obtiene las clases de envío desde la caché.
-                $clases_de_envio = get_transient( 'apg_shipping_clases_envio' );
+                $clases_de_envio = get_transient( 'apg_free_shipping_clases_envio' );
 
                 if ( empty( $clases_de_envio ) || ! isset( $clases_de_envio[ 'clases' ], $clases_de_envio[ 'tarifas' ] ) ) {
                     $clases                         = WC()->shipping->get_shipping_classes();
@@ -529,7 +535,7 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
                         'clases'    => $this->clases_de_envio,
                         'tarifas'   => $this->clases_de_envio_tarifas,
                     ];
-                    set_transient( 'apg_shipping_clases_envio', $clases_de_envio, 30 * DAY_IN_SECONDS ); // Guarda la caché durante un mes.
+                    set_transient( 'apg_free_shipping_clases_envio', $clases_de_envio, 30 * DAY_IN_SECONDS ); // Guarda la caché durante un mes.
                 } else {
                     $this->clases_de_envio          = $clases_de_envio[ 'clases' ];
                     $this->clases_de_envio_tarifas  = $clases_de_envio[ 'tarifas' ];
@@ -543,7 +549,7 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
              */
 			public function apg_free_shipping_dame_roles_de_usuario() {
                 // Obtiene los roles de usuario desde la caché.
-                $this->roles_de_usuario = get_transient( 'apg_shipping_roles_usuario' );
+                $this->roles_de_usuario = get_transient( 'apg_free_shipping_roles_usuario' );
 
                 if ( empty( $this->roles_de_usuario ) ) {
                     $wp_roles               = new WP_Roles();
@@ -555,7 +561,7 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
                         }
                     }
 
-                    set_transient( 'apg_shipping_roles_usuario', $this->roles_de_usuario, 30 * DAY_IN_SECONDS ); // Guarda la caché durante un mes.
+                    set_transient( 'apg_free_shipping_roles_usuario', $this->roles_de_usuario, 30 * DAY_IN_SECONDS ); // Guarda la caché durante un mes.
                 }
 			}
             
@@ -565,7 +571,10 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
              * @return void
              */
             public function apg_free_shipping_dame_metodos_de_envio() {
-                global $zonas_de_envio, $wpdb;
+                global $wpdb;
+
+                // Zonas que deja cargadas funciones-apg.php (o null).
+                $zonas_de_envio = isset( $GLOBALS['apg_free_shipping_zonas_de_envio'] ) ? $GLOBALS['apg_free_shipping_zonas_de_envio'] : null;
                 
                 // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing -- No se puede usar nonce en este contexto (lectura segura con absint)
                 $instancia  = isset( $_REQUEST[ 'instance_id' ] ) ? absint( wp_unslash( $_REQUEST[ 'instance_id' ] ) ) : absint( $this->instance_id );
@@ -575,19 +584,19 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
                 }
                 
                 // Obtiene los métodos de envío desde la caché.
-                $cache_key              = 'apg_shipping_metodos_envio_' . $instancia;
+                $cache_key              = 'apg_free_shipping_metodos_envio_' . $instancia;
                 $this->metodos_de_envio = get_transient( $cache_key );
 
                 if ( empty( $this->metodos_de_envio ) ) {
                     $this->metodos_de_envio = [];
                     // Obtiene la zona de envío de esta instancia.
-                    $zona_de_envio          = wp_cache_get( "apg_zone_{$instancia}", 'apg_shipping' );
+                    $zona_de_envio          = wp_cache_get( "apg_zone_{$instancia}", 'apg_free_shipping' );
                     if ( empty( $zona_de_envio ) ) {
                         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- No existe una función alternativa en WooCommerce
                         $zona_de_envio  = $wpdb->get_var( $wpdb->prepare( "SELECT zone_id FROM {$wpdb->prefix}woocommerce_shipping_zone_methods WHERE instance_id = %d LIMIT 1;", $instancia ) );
                         // Solo se cachea un valor válido para evitar «envenenar» la caché con una zona vacía en almacenes con object cache persistente.
                         if ( ! empty( $zona_de_envio ) ) {
-                            wp_cache_set( "apg_zone_{$instancia}", $zona_de_envio, 'apg_shipping', DAY_IN_SECONDS );
+                            wp_cache_set( "apg_zone_{$instancia}", $zona_de_envio, 'apg_free_shipping', DAY_IN_SECONDS );
                         }
                     }
 
@@ -600,7 +609,7 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
 
                         if ( function_exists( 'apg_free_shipping_toma_de_datos' ) ) {
                             apg_free_shipping_toma_de_datos();
-                            $zonas_de_envio = isset( $GLOBALS['zonas_de_envio'] ) ? $GLOBALS['zonas_de_envio'] : $zonas_de_envio;
+                            $zonas_de_envio = isset( $GLOBALS['apg_free_shipping_zonas_de_envio'] ) ? $GLOBALS['apg_free_shipping_zonas_de_envio'] : $zonas_de_envio;
                         }
                     }
 
@@ -681,7 +690,7 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
              */
 			public function apg_free_shipping_dame_metodos_de_pago() {
 				global $apg_free_shipping_loading_shipping_methods;
-				$cache_key              = 'apg_shipping_metodos_de_pago';
+				$cache_key              = 'apg_free_shipping_metodos_de_pago';
 				// Obtiene los métodos de pago desde la caché.
 				$this->metodos_de_pago  = get_transient( $cache_key );
 
@@ -746,7 +755,7 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
              */
 			public function apg_free_shipping_dame_atributos() {
                 // Obtiene los atributos desde la caché.
-                $atributos  = get_transient( 'apg_shipping_atributos' );
+                $atributos  = get_transient( 'apg_free_shipping_atributos' );
                 
                 if ( is_array( $atributos ) && ! empty( $atributos ) ) {
                     $this->atributos    = $atributos;
@@ -790,7 +799,7 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
 
                 $this->atributos = $atributos;
 
-                set_transient( 'apg_shipping_atributos', $atributos, 30 * DAY_IN_SECONDS ); // Guarda la caché durante un mes.
+                set_transient( 'apg_free_shipping_atributos', $atributos, 30 * DAY_IN_SECONDS ); // Guarda la caché durante un mes.
 			}
 			
 			/**
@@ -805,23 +814,7 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
              * @return WC_Product|false Producto contenedor del pack, o false si no aplica.
              */
             public function apg_free_shipping_dame_pack_de_envio_unico( $valores ) {
-                if ( empty( $valores[ 'bundled_by' ] ) || is_null( WC()->cart ) ) {
-                    return false;
-                }
-
-                $carrito = WC()->cart->get_cart();
-                $pack    = isset( $carrito[ $valores[ 'bundled_by' ] ][ 'data' ] ) ? $carrito[ $valores[ 'bundled_by' ] ][ 'data' ] : false;
-
-                if ( ! $pack instanceof WC_Product || ! $pack->is_type( 'yith_bundle' ) ) {
-                    return false;
-                }
-
-                // «yes» = los artículos se envían individualmente: cada uno conserva su clase.
-                if ( 'yes' === $pack->get_meta( '_yith_wcpb_non_bundled_shipping' ) ) {
-                    return false;
-                }
-
-                return $pack;
+                return APG_Free_Shipping_Exclusiones::pack_de_envio_unico( $valores );
             }
 
 			/**
@@ -832,52 +825,45 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
 			 */
 			public function is_available( $paquete ) {
 				if ( ! $this->is_enabled() ) {
+					// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook.
 					return apply_filters( 'woocommerce_shipping_' . $this->id . '_is_available', false, $paquete, $this ); // No está activo.
 				}
+
+				$estado = $this->apg_free_shipping_evalua( $paquete );
+
+				if ( $this->muestra == 'yes' && $estado[ 'habilitado' ] ) {
+					add_filter( 'woocommerce_package_rates', 'apg_free_shipping_oculta_envios' , 10, 1 );
+				}
 				
+				// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook.
+				return apply_filters( 'woocommerce_shipping_' . $this->id . '_is_available', $estado[ 'habilitado' ], $paquete, $this );
+			}
+
+			/**
+             * Evalúa las condiciones del método sobre el carrito actual sin aplicar ningún filtro.
+             *
+             * La usan is_available() y el aviso de «te faltan X para el envío gratis», para que los dos
+             * lleguen siempre a la misma conclusión. «falta» sólo es mayor que cero cuando lo único que
+             * separa al cliente del envío gratis es el importe: si un rol, una exclusión, el peso máximo
+             * o la falta de cupón (en el modo «importe Y cupón») lo impiden, añadir productos no sirve y
+             * el aviso no debe prometerlo.
+             *
+             * @param array $paquete Datos del paquete de WooCommerce.
+             * @return array{habilitado: bool, falta: float}
+             */
+			public function apg_free_shipping_evalua( $paquete ) {
+				$estado = [
+					'habilitado' => false,
+					'falta'      => 0.0,
+				];
+
 				// Recoge los datos.
 				$this->apg_free_shipping_obtiene_datos();
 
 				// Comprobamos los roles excluidos.
-                $validacion = true;
-                if ( ! empty( $this->roles_excluidos ) ) {
-					if ( empty( wp_get_current_user()->roles ) ) {
-                        if ( ( in_array( 'invitado', $this->roles_excluidos ) && $this->tipo_roles == 'no' ) ||
-                            ( ! in_array( 'invitado', $this->roles_excluidos ) && $this->tipo_roles == 'yes' ) ) { // Usuario invitado.
-                            $validacion = false; // Role excluido.
-                        } else {
-                            $validacion = true;
-                        }                   
-                    } else {
-                        // Un usuario puede tener varios roles y la decisión no puede depender
-                        // de cuál sea el último del bucle: en modo exclusión basta con que uno
-                        // de sus roles esté excluido, y en modo «solo estos roles» basta con
-                        // que uno de sus roles esté seleccionado.
-                        $roles_del_usuario  = wp_get_current_user()->roles; // Usuario con rol.
-                        if ( $this->tipo_roles == 'yes' ) { // Envía solo a los roles seleccionados.
-                            $validacion = false;
-                            foreach( $roles_del_usuario as $rol ) {
-                                if ( in_array( $rol, $this->roles_excluidos ) ) {
-                                    $validacion = true; // Role permitido.
-
-                                    break;
-                                }
-                            }
-                        } else { // No envía a los roles seleccionados.
-                            $validacion = true;
-                            foreach( $roles_del_usuario as $rol ) {
-                                if ( in_array( $rol, $this->roles_excluidos ) ) {
-                                    $validacion = false; // Role excluido.
-
-                                    break;
-                                }
-                            }
-                        }
-                    }             
+				if ( APG_Free_Shipping_Exclusiones::excluido_por_rol( wp_get_current_user()->roles, $this->roles_excluidos, $this->tipo_roles ) ) {
+					return $estado; // Rol excluido.
 				}
-                if ( ! $validacion ) {
-                    return apply_filters( 'woocommerce_shipping_' . $this->id . '_is_available', false, $paquete, $this ); // No está activo.
-                }
 
 				// Variable.
 				$total_excluido	= 0;
@@ -886,64 +872,25 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
 				foreach ( WC()->cart->get_cart() as $identificador => $valores ) {
 					$producto = $valores[ 'data' ];
 
-					// Comprobamos las categorías de producto excluidas.
-					if ( ! empty( $this->categorias_excluidas ) ) {
-						if ( $producto->is_type( 'variation' ) ) {
-							$parent = wc_get_product( $producto->get_parent_id() );
-							if ( ( ! empty( array_intersect( $parent->get_category_ids(), $this->categorias_excluidas ) ) && $this->tipo_categorias == 'no' ) || 
-								( empty( array_intersect( $parent->get_category_ids(), $this->categorias_excluidas ) ) && $this->tipo_categorias == 'yes' ) ) {
-								return apply_filters( 'woocommerce_shipping_' . $this->id . '_is_available', false, $paquete, $this );
-							}
-						} else {
-							if ( ( ! empty( array_intersect( $producto->get_category_ids(), $this->categorias_excluidas ) ) && $this->tipo_categorias == 'no' ) || 
-								( empty( array_intersect( $producto->get_category_ids(), $this->categorias_excluidas ) ) && $this->tipo_categorias == 'yes' ) ) {
-								return apply_filters( 'woocommerce_shipping_' . $this->id . '_is_available', false, $paquete, $this );
-							}
-						}
-					}
-
-					// Comprobamos las etiquetas de producto excluidas.
-					if ( ! empty( $this->etiquetas_excluidas ) ) {
-						if ( $producto->is_type( 'variation' ) ) {
-							$parent = wc_get_product( $producto->get_parent_id() );
-							if ( ( ! empty( array_intersect( $parent->get_tag_ids(), $this->etiquetas_excluidas ) ) && $this->tipo_etiquetas == 'no' ) || 
-								( empty( array_intersect( $parent->get_tag_ids(), $this->etiquetas_excluidas ) ) && $this->tipo_etiquetas == 'yes' ) ) {
-								return apply_filters( 'woocommerce_shipping_' . $this->id . '_is_available', false, $paquete, $this );
-							}
-						} else {
-							if ( ( ! empty( array_intersect( $producto->get_tag_ids(), $this->etiquetas_excluidas ) ) && $this->tipo_etiquetas == 'no' ) || 
-								( empty( array_intersect( $producto->get_tag_ids(), $this->etiquetas_excluidas ) ) && $this->tipo_etiquetas == 'yes' ) ) {
-								return apply_filters( 'woocommerce_shipping_' . $this->id . '_is_available', false, $paquete, $this );
-							}
-						}
-					}
-
-                    // No atiende a las atributos excluidos.
-					if ( ! empty( $this->atributos_excluidos ) ) {
-                        $atributos_excluidos    = [];
-                        foreach ( $this->atributos_excluidos as $atributos ) {
-                            $atributos                              = explode( "-", $atributos );
-                            $atributos_excluidos[ $atributos[ 0 ] ] = $atributos[ 1 ]; 
-                        }
-                        
-                        if ( ( ! empty( array_intersect_assoc( $producto->get_attributes(), $atributos_excluidos ) ) && $this->tipo_atributos == 'no' ) || 
-                            ( empty( array_intersect_assoc( $producto->get_attributes(), $atributos_excluidos ) ) && $this->tipo_atributos == 'yes' ) ) {
-                            return apply_filters( 'woocommerce_shipping_' . $this->id . '_is_available', false, $paquete, $this );
-                        }
+					// Comprobamos las categorías, etiquetas y atributos excluidos.
+					if ( APG_Free_Shipping_Exclusiones::excluido_por_terminos( $producto, $this->categorias_excluidas, $this->tipo_categorias, 'categorias' ) ||
+						APG_Free_Shipping_Exclusiones::excluido_por_terminos( $producto, $this->etiquetas_excluidas, $this->tipo_etiquetas, 'etiquetas' ) ||
+						APG_Free_Shipping_Exclusiones::excluido_por_atributo( $producto, $valores, $this->atributos_excluidos, $this->tipo_atributos ) ) {
+						return $estado;
 					}
 
                     // No atiende a las clases de envío excluidas.
 					if ( ! empty( $this->clases_excluidas ) ) {
 						// Clase de envío efectiva: los productos internos de un pack heredan la clase del pack.
 						$pack           = $this->apg_free_shipping_dame_pack_de_envio_unico( $valores );
-						$clase_de_envio = ( $pack && $pack->get_shipping_class() ) ? $pack->get_shipping_class() : $producto->get_shipping_class();
+						$clase_de_envio = APG_Free_Shipping_Exclusiones::clase_de_envio( $producto, $pack );
 
-						if ( ( in_array( $clase_de_envio, $this->clases_excluidas ) || ( in_array( "todas", $this->clases_excluidas ) && $clase_de_envio ) ) && $this->tipo_clases == 'no' ) {
+						if ( APG_Free_Shipping_Exclusiones::clase_en_lista( $clase_de_envio, $this->clases_excluidas ) && $this->tipo_clases == 'no' ) {
 							$this->reduce_valores( $total_excluido, $producto, $valores );
 
 							continue;
-						} else if ( ! in_array( $clase_de_envio, $this->clases_excluidas ) && ! in_array( "todas", $this->clases_excluidas ) && $this->tipo_clases == 'yes' ) {
-							return apply_filters( 'woocommerce_shipping_' . $this->id . '_is_available', false, $paquete, $this );
+						} else if ( APG_Free_Shipping_Exclusiones::clase_fuera_de_lista( $clase_de_envio, $this->clases_excluidas ) && $this->tipo_clases == 'yes' ) {
+							return $estado;
 						}
 					}
 				}
@@ -986,6 +933,9 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
                     
 					if ( $total - $total_excluido >= $this->importe_minimo && $peso ) {
 						$tiene_importe_minimo = true;
+					} elseif ( $peso && ( in_array( $this->requires, [ 'importe_minimo', 'cualquiera' ], true ) || ( 'ambos' === $this->requires && $tiene_cupon ) ) ) {
+						// Lo que le falta al cliente para llegar al mínimo, para el aviso del carrito.
+						$estado[ 'falta' ] = max( 0.0, round( (float) $this->importe_minimo - ( $total - $total_excluido ), wc_get_price_decimals() ) );
 					}
 				}
 				
@@ -1014,12 +964,10 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
 						$habilitado = true;
 					break;
 				}
-	
-				if ( $this->muestra == 'yes' && $habilitado ) {
-					add_filter( 'woocommerce_package_rates', 'apg_free_shipping_oculta_envios' , 10, 1 );
-				}
-				
-				return apply_filters( 'woocommerce_shipping_' . $this->id . '_is_available', $habilitado, $paquete, $this );
+
+				$estado[ 'habilitado' ] = $habilitado;
+
+				return $estado;
 			}
 			
 			/**
@@ -1029,17 +977,6 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
 			 * @return void
 			 */
 			public function calculate_shipping( $paquete = [] ) {
-				// Comprobamos si está activo WPML para coger la traducción correcta de la clase de envío.
-				if ( function_exists('icl_object_id') && ! function_exists( 'pll_the_languages' ) ) {
-					global $sitepress;
-					do_action( 'wpml_switch_language', $sitepress->get_default_language() );
-				}
-				
-				// Comprobamos si está activo WPML para devolverlo al idioma que estaba activo.
-				if ( function_exists('icl_object_id') && ! function_exists( 'pll_the_languages' ) ) {
-					do_action( 'wpml_switch_language', ICL_LANGUAGE_CODE );
-				}
-				
 				$this->add_rate( [
 					'id'		=> $this->get_rate_id(),
 					'label'		=> $this->title,
@@ -1048,7 +985,7 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
 				] );
                 
                 // Limpieza del transient del icono para evitar datos obsoletos.
-                delete_transient( 'apg_shipping_icono_' . $this->instance_id );
+                delete_transient( 'apg_free_shipping_icono_' . $this->instance_id );
 			}
 			
 			/**
@@ -1094,8 +1031,14 @@ function apg_free_shipping_script_bloques() {
     $script_handle  = 'apg-shipping-bloques';
     if ( ! wp_script_is( $script_handle, 'enqueued' ) ) {
         wp_enqueue_script( $script_handle, plugins_url( 'assets/js/apg-free-shipping-bloques.js', DIRECCION_apg_free_shipping ), [ 'jquery' ], VERSION_apg_free_shipping, true );
-        wp_localize_script( $script_handle, 'apg_shipping', [ 'ajax_url' => admin_url( 'admin-ajax.php' ) ] );
+        wp_localize_script( $script_handle, 'apg_free_shipping_bloques', [ 'ajax_url' => admin_url( 'admin-ajax.php' ) ] );
     }
+
+    // Aviso de lo que falta para el envío gratis: lee el carrito del almacén de datos de los bloques.
+    wp_enqueue_script( 'apg-free-shipping-aviso', plugins_url( 'assets/js/apg-free-shipping-aviso.js', DIRECCION_apg_free_shipping ), [ 'wp-data' ], VERSION_apg_free_shipping, true );
+    wp_register_style( 'apg-free-shipping-aviso', false, [], VERSION_apg_free_shipping );
+    wp_enqueue_style( 'apg-free-shipping-aviso' );
+    wp_add_inline_style( 'apg-free-shipping-aviso', '.apg-free-shipping-aviso .wc-block-components-notice-banner{margin-bottom:1.5em}' );
 }
 add_action( 'enqueue_block_assets', 'apg_free_shipping_script_bloques' );
 
@@ -1122,12 +1065,12 @@ function apg_free_shipping_ajax_datos() {
     // Comprueba que la instancia existe y que pertenece al método indicado. Sin esto, el dato
     // recibido compone el nombre de cualquier opción «woocommerce_*_<número>_settings» de la
     // base de datos y la respuesta la devuelve a cualquier visitante.
-    $metodo_registrado  = wp_cache_get( "apg_metodo_{$instance_id}", 'apg_shipping' );
+    $metodo_registrado  = wp_cache_get( "apg_metodo_{$instance_id}", 'apg_free_shipping' );
     if ( false === $metodo_registrado ) {
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- No existe una función alternativa en WooCommerce; el resultado se cachea justo debajo
         $metodo_registrado  = $wpdb->get_var( $wpdb->prepare( "SELECT method_id FROM {$wpdb->prefix}woocommerce_shipping_zone_methods WHERE instance_id = %d LIMIT 1;", $instance_id ) );
         $metodo_registrado  = is_string( $metodo_registrado ) ? $metodo_registrado : '';
-        wp_cache_set( "apg_metodo_{$instance_id}", $metodo_registrado, 'apg_shipping', DAY_IN_SECONDS );
+        wp_cache_set( "apg_metodo_{$instance_id}", $metodo_registrado, 'apg_free_shipping', DAY_IN_SECONDS );
     }
 
     if ( '' === $metodo_registrado || $metodo_registrado !== $slug ) {
@@ -1188,13 +1131,13 @@ function apg_free_shipping_desinstalar() {
 
     // Datos temporales de nombre fijo.
     $temporales = [
-        'apg_shipping_product_cat',
-        'apg_shipping_product_tag',
-        'apg_shipping_clases_envio',
-        'apg_shipping_roles_usuario',
-        'apg_shipping_metodos_de_pago',
-        'apg_shipping_zonas_de_envio',
-        'apg_shipping_atributos',
+        'apg_free_shipping_product_cat',
+        'apg_free_shipping_product_tag',
+        'apg_free_shipping_clases_envio',
+        'apg_free_shipping_roles_usuario',
+        'apg_free_shipping_metodos_de_pago',
+        'apg_free_shipping_zonas_de_envio',
+        'apg_free_shipping_atributos',
         'apg_free_shipping_plugin',
     ];
     foreach ( $temporales as $temporal ) {
@@ -1210,15 +1153,22 @@ function apg_free_shipping_desinstalar() {
         $instancias = $wpdb->get_col( "SELECT instance_id FROM {$wpdb->prefix}woocommerce_shipping_zone_methods;" );
         foreach ( (array) $instancias as $instancia ) {
             $instancia  = absint( $instancia );
-            delete_transient( 'apg_shipping_icono_' . $instancia );
-            delete_transient( 'apg_shipping_metodos_envio_' . $instancia );
-            wp_cache_delete( 'apg_zone_' . $instancia, 'apg_shipping' );
-            wp_cache_delete( 'apg_metodo_' . $instancia, 'apg_shipping' );
+            delete_transient( 'apg_free_shipping_icono_' . $instancia );
+            delete_transient( 'apg_free_shipping_metodos_envio_' . $instancia );
+            wp_cache_delete( 'apg_zone_' . $instancia, 'apg_free_shipping' );
+            wp_cache_delete( 'apg_metodo_' . $instancia, 'apg_free_shipping' );
         }
     }
 
     // Barrido final por si quedan datos temporales de instancias ya eliminadas.
     // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Limpieza forzada de datos temporales propios del plugin
-    $wpdb->query( "DELETE FROM $wpdb->options WHERE option_name LIKE '\_transient\_apg\_shipping\_%' OR option_name LIKE '\_transient\_timeout\_apg\_shipping\_%'" );
+    $wpdb->query( "DELETE FROM $wpdb->options WHERE option_name LIKE '\_transient\_apg\_free\_shipping\_%' OR option_name LIKE '\_transient\_timeout\_apg\_free\_shipping\_%'" );
+
+    // Hasta la 3.12.1 este plugin guardaba sus datos temporales con los nombres de WC - APG Weight
+    // Shipping. Si ese plugin está instalado son suyos y no se tocan; si no, se borran los que quedaran.
+    if ( ! file_exists( WP_PLUGIN_DIR . '/woocommerce-apg-weight-and-postcodestatecountry-shipping/apg-shipping.php' ) ) {
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Limpieza forzada de datos temporales antiguos del plugin
+        $wpdb->query( "DELETE FROM $wpdb->options WHERE option_name LIKE '\_transient\_apg\_shipping\_%' OR option_name LIKE '\_transient\_timeout\_apg\_shipping\_%'" );
+    }
 }
 register_uninstall_hook( __FILE__, 'apg_free_shipping_desinstalar' );

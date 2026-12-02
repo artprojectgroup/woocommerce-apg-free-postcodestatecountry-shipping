@@ -15,6 +15,9 @@
 // Igual no deberías poder abrirme.
 defined( 'ABSPATH' ) || exit;
 
+// Este fichero se incluye dentro de init_form_fields(): sus variables son locales del método, no globales.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+
 $this->apg_free_shipping_obtiene_datos( true ); // Recoge los datos (modo campos).
 $apg_ajax_nonce = wp_create_nonce( 'apg_ajax_terms' );
 
@@ -66,6 +69,23 @@ $campos[ 'peso' ] = [
 	'placeholder'			=> wc_format_localized_decimal( 0 ),
 	'data_type' 			=> 'decimal',
 	'class'					=> 'short wc_input_decimal'
+];
+$campos[ 'aviso' ] = [
+	'title'				=> __( 'Free shipping notice', 'woocommerce-apg-free-postcodestatecountry-shipping' ),
+	'type'				=> 'checkbox',
+	'label'				=> __( 'Tell the customer how much is left to get free shipping.', 'woocommerce-apg-free-postcodestatecountry-shipping' ),
+	'desc_tip'			=> __( 'Shown in the cart and at checkout, both the block and the shortcode versions, while the minimum order amount has not been reached. It is not shown when something other than the amount prevents free shipping.', 'woocommerce-apg-free-postcodestatecountry-shipping' ),
+	'default'			=> 'no',
+];
+$campos[ 'aviso_texto' ] = [
+	'title'				=> __( 'Notice text', 'woocommerce-apg-free-postcodestatecountry-shipping' ),
+	'type'				=> 'text',
+	// translators: {amount} and {minimum} are placeholders that must be kept as they are.
+	'description'		=> __( 'Use {amount} for the amount left and {minimum} for the minimum order amount.', 'woocommerce-apg-free-postcodestatecountry-shipping' ),
+	// translators: {amount} is a placeholder that must be kept as it is.
+	'default'			=> __( 'Add {amount} more to your order to get free shipping!', 'woocommerce-apg-free-postcodestatecountry-shipping' ),
+	// translators: {amount} is a placeholder that must be kept as it is.
+	'placeholder'		=> __( 'Add {amount} more to your order to get free shipping!', 'woocommerce-apg-free-postcodestatecountry-shipping' ),
 ];
 // Product categories: preparatory code for AJAX/multiselect/seeded options
 $categorias_opts  = is_array( $this->categorias_de_producto ) ? $this->categorias_de_producto : [];
@@ -363,5 +383,7 @@ $campos[ 'muestra' ] = [
 		'label'			=> __( "Don't show other shipping costs.", 'woocommerce-apg-free-postcodestatecountry-shipping' ),
 		'default'		=> 'no',
 ];
+
+// phpcs:enable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 
 return $campos;
