@@ -41,7 +41,7 @@ Add to WooCommerce a free shipping based on postcode, state (province), country 
 * You can modify the free shipping notice with the `apg_free_shipping_notice` filter.
 * You can remove the previous text of the estimated delivery time with the `apg_free_shipping_delivery` filter.
 * You can hide the rest of shipping if free shipping is available.
-* Fully compatible with [WPML](https://wpml.org/?aid=80296&affiliate_key=m66Ss5ps0xoS) plugin.
+* Fully compatible with the [WPML](https://wpml.org/?aid=80296&affiliate_key=m66Ss5ps0xoS) and [Polylang](https://wordpress.org/plugins/polylang/) plugins.
 * Contextual help on the shipping method settings, explaining every setting without leaving the screen.
 
 = Translations =
@@ -59,6 +59,8 @@ Add to WooCommerce a free shipping based on postcode, state (province), country 
 On our official website you can learn more about [**WC - APG Free Shipping**](https://artprojectgroup.com/woocommerce-plugins/wc-apg-free-shipping).
 
 You can also read the [full documentation](https://artprojectgroup.com/documentation/wc-apg-free-shipping), with every setting explained one by one.
+
+Or try it right now in the [live demo](https://demos.artprojectgroup.com/woocommerce-apg-free-postcodestatecountry-shipping/): a complete WordPress that opens in your own browser, with the plugin already installed and set up.
 
 = Comments =
 Don’t forget to leave us your comment on:
@@ -101,6 +103,7 @@ If you need help to configuring or installing **WC - APG Free Shipping**, **Art 
 * Fixed the exclusion by attributes: it could stop the cart with a fatal error on simple products, did nothing with attributes whose name has hyphens, and ignored the attributes of variable products that are not used for variations.
 * The exclusion by attributes now works in stores translated with WPML or Polylang, whatever the language of the customer and of the settings.
 * The exclusions by role, category, tag, attribute and shipping class now follow the same logic as WC - APG Weight Shipping, in a copy of their own: with both plugins active, neither touches the code, cache or settings of the other, and uninstalling this one no longer clears the cache of the other.
+* The «Shipping (Product category)?» checkbox shows its label again, and the help of «Including taxes» now explains when taxes are counted.
 * Compatible with WooCommerce 11.3.1.
 = 3.12.1 =
 * The links to the website, the documentation, the donation and the support now open in the language of whoever is looking at the screen.

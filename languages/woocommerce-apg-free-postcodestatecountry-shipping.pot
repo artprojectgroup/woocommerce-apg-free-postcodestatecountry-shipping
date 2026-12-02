@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T19:18:53+00:00\n"
+"POT-Creation-Date: 2026-12-02T08:19:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: woocommerce-apg-free-postcodestatecountry-shipping\n"
@@ -49,7 +49,7 @@ msgid "Lets you add a free shipping based on Postcode/State/Country of the cart 
 msgstr ""
 
 #: apg-free-shipping.php:236
-#: includes/admin/campos.php:27
+#: includes/admin/campos.php:30
 #: includes/clases/class-apg-free-shipping-help.php:126
 msgid "Method Title"
 msgstr ""
@@ -58,127 +58,127 @@ msgstr ""
 msgid "Select a class&hellip;"
 msgstr ""
 
-#: apg-free-shipping.php:1065
+#: apg-free-shipping.php:1059
 msgid "Invalid format"
 msgstr ""
 
-#: apg-free-shipping.php:1083
-#: apg-free-shipping.php:1088
+#: apg-free-shipping.php:1077
+#: apg-free-shipping.php:1082
 msgid "No data available"
 msgstr ""
 
 #. translators: %s is the estimated delivery time (e.g., "24-48 hours").
 #. translators: %s: estimated delivery time defined in shipping settings.
-#: apg-free-shipping.php:1095
+#: apg-free-shipping.php:1089
 #: includes/admin/funciones.php:219
 #, php-format
 msgid "Estimated delivery time: %s"
 msgstr ""
 
-#: apg-free-shipping.php:1117
+#: apg-free-shipping.php:1111
 msgid "This plugin requires WooCommerce to be active in order to run!"
 msgstr ""
 
 #. translators: %1$s is a context-dependent item name (e.g., product category, tag, attribute, role, or shipping class); %2$s is the shipping method title.
-#: includes/admin/campos.php:23
+#: includes/admin/campos.php:26
 #, php-format
 msgid "Select the %1$s where %2$s doesn't accept shippings."
 msgstr ""
 
-#: includes/admin/campos.php:29
+#: includes/admin/campos.php:32
 msgid "This controls the title which the user sees during checkout."
 msgstr ""
 
-#: includes/admin/campos.php:34
+#: includes/admin/campos.php:37
 #: includes/clases/class-apg-free-shipping-help.php:134
 msgid "Free Shipping Requires..."
 msgstr ""
 
-#: includes/admin/campos.php:38
+#: includes/admin/campos.php:41
 msgid "N/A"
 msgstr ""
 
-#: includes/admin/campos.php:39
+#: includes/admin/campos.php:42
 msgid "A valid free shipping coupon"
 msgstr ""
 
-#: includes/admin/campos.php:40
+#: includes/admin/campos.php:43
 msgid "A minimum order amount (defined below)"
 msgstr ""
 
-#: includes/admin/campos.php:41
+#: includes/admin/campos.php:44
 msgid "A minimum order amount OR a coupon"
 msgstr ""
 
-#: includes/admin/campos.php:42
+#: includes/admin/campos.php:45
 msgid "A minimum order amount AND a coupon"
 msgstr ""
 
-#: includes/admin/campos.php:46
+#: includes/admin/campos.php:49
 #: includes/clases/class-apg-free-shipping-help.php:135
 msgid "Minimum Order Amount"
 msgstr ""
 
-#: includes/admin/campos.php:48
+#: includes/admin/campos.php:51
 msgid "Users will need to spend this amount to get free shipping (if enabled above)."
 msgstr ""
 
-#: includes/admin/campos.php:54
+#: includes/admin/campos.php:57
 #: includes/clases/class-apg-free-shipping-help.php:136
 msgid "Including taxes"
 msgstr ""
 
-#: includes/admin/campos.php:56
+#: includes/admin/campos.php:59
 msgid "Minimum order amount includes taxes."
 msgstr ""
 
 #. translators: %s is the plural "product categories".
-#: includes/admin/campos.php:56
-#: includes/admin/campos.php:57
-#: includes/admin/campos.php:124
-#: includes/admin/campos.php:126
+#: includes/admin/campos.php:59
+#: includes/admin/campos.php:60
+#: includes/admin/campos.php:128
+#: includes/admin/campos.php:130
 msgid "product categories"
 msgstr ""
 
-#: includes/admin/campos.php:57
+#: includes/admin/campos.php:60
 msgid "Check this field if the minimum order amount must include taxes."
 msgstr ""
 
-#: includes/admin/campos.php:61
+#: includes/admin/campos.php:64
 #: includes/clases/class-apg-free-shipping-help.php:137
 msgid "No shipping (Max. weight)"
 msgstr ""
 
-#: includes/admin/campos.php:63
+#: includes/admin/campos.php:66
 msgid "Users may not add more than this weight to get free shipping (if greater than zero)."
 msgstr ""
 
-#: includes/admin/campos.php:71
+#: includes/admin/campos.php:74
 #: includes/clases/class-apg-free-shipping-help.php:138
 msgid "Free shipping notice"
 msgstr ""
 
-#: includes/admin/campos.php:73
+#: includes/admin/campos.php:76
 msgid "Tell the customer how much is left to get free shipping."
 msgstr ""
 
-#: includes/admin/campos.php:74
+#: includes/admin/campos.php:77
 msgid "Shown in the cart and at checkout, both the block and the shortcode versions, while the minimum order amount has not been reached. It is not shown when something other than the amount prevents free shipping."
 msgstr ""
 
-#: includes/admin/campos.php:78
+#: includes/admin/campos.php:81
 #: includes/clases/class-apg-free-shipping-help.php:139
 msgid "Notice text"
 msgstr ""
 
 #. translators: {amount} and {minimum} are placeholders that must be kept as they are.
-#: includes/admin/campos.php:81
+#: includes/admin/campos.php:84
 msgid "Use {amount} for the amount left and {minimum} for the minimum order amount."
 msgstr ""
 
 #. translators: {amount} is a placeholder that must be kept as it is.
-#: includes/admin/campos.php:83
-#: includes/admin/campos.php:85
+#: includes/admin/campos.php:86
+#: includes/admin/campos.php:88
 #: includes/admin/funciones.php:733
 msgid "Add {amount} more to your order to get free shipping!"
 msgstr ""
@@ -188,30 +188,45 @@ msgstr ""
 #. translators: %s is the name of the attribute.
 #. translators: %s is the name of the shipping class.
 #. translators: %s is the name of the user role.
-#: includes/admin/campos.php:105
-#: includes/admin/campos.php:147
-#: includes/admin/campos.php:201
-#: includes/admin/campos.php:243
-#: includes/admin/campos.php:271
+#: includes/admin/campos.php:108
+#: includes/admin/campos.php:151
+#: includes/admin/campos.php:205
+#: includes/admin/campos.php:247
+#: includes/admin/campos.php:275
 #, php-format
 msgid "No shipping (%s)"
 msgstr ""
 
 #. translators: %s is the name of the product category.
-#: includes/admin/campos.php:105
+#: includes/admin/campos.php:108
+#: includes/admin/campos.php:125
 msgid "Product category"
 msgstr ""
 
 #. translators: %1$s is the name of the product category, %2$s is the shipping method title.
-#: includes/admin/campos.php:107
+#: includes/admin/campos.php:110
 msgid "product category"
 msgstr ""
 
-#: includes/admin/campos.php:118
-#: includes/admin/campos.php:160
-#: includes/admin/campos.php:214
-#: includes/admin/campos.php:256
+#: includes/admin/campos.php:121
+#: includes/admin/campos.php:164
+#: includes/admin/campos.php:218
+#: includes/admin/campos.php:260
 msgid "Large list. Type to search…"
+msgstr ""
+
+#. translators: %s is the name of the product category.
+#. translators: %s is the name of the product tag.
+#. translators: %s is the name of the attribute.
+#. translators: %s is the name of the shipping class.
+#. translators: %s is the name of the user role.
+#: includes/admin/campos.php:125
+#: includes/admin/campos.php:168
+#: includes/admin/campos.php:222
+#: includes/admin/campos.php:264
+#: includes/admin/campos.php:288
+#, php-format
+msgid "Shipping (%s)?"
 msgstr ""
 
 #. translators: %s is the plural "product categories".
@@ -219,11 +234,11 @@ msgstr ""
 #. translators: %s is the plural "attributes".
 #. translators: %s is the plural "shipping classes".
 #. translators: %s is the plural "user roles".
-#: includes/admin/campos.php:124
-#: includes/admin/campos.php:167
-#: includes/admin/campos.php:221
-#: includes/admin/campos.php:263
-#: includes/admin/campos.php:287
+#: includes/admin/campos.php:128
+#: includes/admin/campos.php:171
+#: includes/admin/campos.php:225
+#: includes/admin/campos.php:267
+#: includes/admin/campos.php:291
 #, php-format
 msgid "Ship only to the %s selected in the previous field."
 msgstr ""
@@ -233,268 +248,256 @@ msgstr ""
 #. translators: %s is the plural "attributes".
 #. translators: %s is the plural "shipping classes".
 #. translators: %s is the plural "user roles".
-#: includes/admin/campos.php:126
-#: includes/admin/campos.php:169
-#: includes/admin/campos.php:223
-#: includes/admin/campos.php:265
-#: includes/admin/campos.php:289
+#: includes/admin/campos.php:130
+#: includes/admin/campos.php:173
+#: includes/admin/campos.php:227
+#: includes/admin/campos.php:269
+#: includes/admin/campos.php:293
 #, php-format
 msgid "Check this field to accept shippings in the %s selected in the previous field."
 msgstr ""
 
 #. translators: %s is the name of the product tag.
-#: includes/admin/campos.php:147
-#: includes/admin/campos.php:164
+#: includes/admin/campos.php:151
+#: includes/admin/campos.php:168
 msgid "Product tag"
 msgstr ""
 
 #. translators: %1$s is the product tag name, %2$s is the shipping method title.
-#: includes/admin/campos.php:149
+#: includes/admin/campos.php:153
 msgid "product tag"
 msgstr ""
 
-#. translators: %s is the name of the product tag.
-#. translators: %s is the name of the attribute.
-#. translators: %s is the name of the shipping class.
-#. translators: %s is the name of the user role.
-#: includes/admin/campos.php:164
-#: includes/admin/campos.php:218
-#: includes/admin/campos.php:260
-#: includes/admin/campos.php:284
-#, php-format
-msgid "Shipping (%s)?"
-msgstr ""
-
 #. translators: %s is the plural "product tags".
-#: includes/admin/campos.php:167
-#: includes/admin/campos.php:169
+#: includes/admin/campos.php:171
+#: includes/admin/campos.php:173
 msgid "product tags"
 msgstr ""
 
 #. translators: %s is the name of the attribute.
-#: includes/admin/campos.php:201
-#: includes/admin/campos.php:218
+#: includes/admin/campos.php:205
+#: includes/admin/campos.php:222
 msgid "Attribute"
 msgstr ""
 
 #. translators: %1$s is the attribute name, %2$s is the shipping method title.
-#: includes/admin/campos.php:203
+#: includes/admin/campos.php:207
 msgid "attribute"
 msgstr ""
 
 #. translators: %s is the plural "attributes".
-#: includes/admin/campos.php:221
-#: includes/admin/campos.php:223
+#: includes/admin/campos.php:225
+#: includes/admin/campos.php:227
 msgid "attributes"
 msgstr ""
 
 #. translators: %s is the name of the shipping class.
-#: includes/admin/campos.php:243
-#: includes/admin/campos.php:260
+#: includes/admin/campos.php:247
+#: includes/admin/campos.php:264
 msgid "Shipping class"
 msgstr ""
 
 #. translators: %1$s is the shipping class name, %2$s is the shipping method title.
-#: includes/admin/campos.php:245
+#: includes/admin/campos.php:249
 msgid "shipping class"
 msgstr ""
 
-#: includes/admin/campos.php:255
+#: includes/admin/campos.php:259
 msgid "All enabled shipping classes"
 msgstr ""
 
 #. translators: %s is the plural "shipping classes".
-#: includes/admin/campos.php:263
-#: includes/admin/campos.php:265
+#: includes/admin/campos.php:267
+#: includes/admin/campos.php:269
 msgid "shipping classes"
 msgstr ""
 
 #. translators: %s is the name of the user role.
-#: includes/admin/campos.php:271
-#: includes/admin/campos.php:284
+#: includes/admin/campos.php:275
+#: includes/admin/campos.php:288
 msgid "User role"
 msgstr ""
 
 #. translators: %1$s is the user role name, %2$s is the shipping method title.
-#: includes/admin/campos.php:273
+#: includes/admin/campos.php:277
 msgid "user role"
 msgstr ""
 
-#: includes/admin/campos.php:279
+#: includes/admin/campos.php:283
 msgid "Guest"
 msgstr ""
 
 #. translators: %s is the plural "user roles".
-#: includes/admin/campos.php:287
-#: includes/admin/campos.php:289
+#: includes/admin/campos.php:291
+#: includes/admin/campos.php:293
 msgid "user roles"
 msgstr ""
 
 #. translators: %s is the payment method ID.
-#: includes/admin/campos.php:298
+#: includes/admin/campos.php:302
 #, php-format
 msgid "Payment method %s"
 msgstr ""
 
-#: includes/admin/campos.php:302
+#: includes/admin/campos.php:306
 #: includes/clases/class-apg-free-shipping-help.php:156
 msgid "Payment gateway"
 msgstr ""
 
 #. translators: %s is the shipping method title.
-#: includes/admin/campos.php:304
+#: includes/admin/campos.php:308
 #, php-format
 msgid "Payment gateway available for %s"
 msgstr ""
 
-#: includes/admin/campos.php:312
+#: includes/admin/campos.php:316
 msgid "All enabled payments"
 msgstr ""
 
 #. translators: %s is the shipping method ID.
-#: includes/admin/campos.php:325
+#: includes/admin/campos.php:329
 #, php-format
 msgid "Shipping method %s"
 msgstr ""
 
-#: includes/admin/campos.php:329
+#: includes/admin/campos.php:333
 #: includes/clases/class-apg-free-shipping-help.php:157
 msgid "Shipping methods"
 msgstr ""
 
 #. translators: %s is the shipping method title.
-#: includes/admin/campos.php:331
+#: includes/admin/campos.php:335
 #, php-format
 msgid "Shipping methods available in the same shipping zone of %s"
 msgstr ""
 
-#: includes/admin/campos.php:339
+#: includes/admin/campos.php:343
 msgid "All enabled shipping methods"
 msgstr ""
 
-#: includes/admin/campos.php:340
+#: includes/admin/campos.php:344
 msgid "No other shipping methods"
 msgstr ""
 
-#: includes/admin/campos.php:344
+#: includes/admin/campos.php:348
 #: includes/clases/class-apg-free-shipping-help.php:166
 msgid "Icon image"
 msgstr ""
 
-#: includes/admin/campos.php:346
+#: includes/admin/campos.php:350
 msgid "Icon image URL. APG recommends a 60x21px image."
 msgstr ""
 
-#: includes/admin/campos.php:351
+#: includes/admin/campos.php:355
 #: includes/clases/class-apg-free-shipping-help.php:167
 msgid "How to show the icon image?"
 msgstr ""
 
-#: includes/admin/campos.php:352
+#: includes/admin/campos.php:356
 msgid "Select how you want to show the icon image."
 msgstr ""
 
-#: includes/admin/campos.php:356
+#: includes/admin/campos.php:360
 msgid "Don't show, just title"
 msgstr ""
 
-#: includes/admin/campos.php:357
+#: includes/admin/campos.php:361
 msgid "Before title"
 msgstr ""
 
-#: includes/admin/campos.php:358
+#: includes/admin/campos.php:362
 msgid "After title"
 msgstr ""
 
-#: includes/admin/campos.php:359
+#: includes/admin/campos.php:363
 msgid "No title, just icon"
 msgstr ""
 
-#: includes/admin/campos.php:363
+#: includes/admin/campos.php:367
 #: includes/clases/class-apg-free-shipping-help.php:168
 msgid "Estimated delivery time"
 msgstr ""
 
-#: includes/admin/campos.php:365
+#: includes/admin/campos.php:369
 msgid "Define estimation for delivery time for this shipping method."
 msgstr ""
 
 #. translators: %s is the shipping price to be shown, typically "0,00 €".
-#: includes/admin/campos.php:371
+#: includes/admin/campos.php:375
 #, php-format
 msgid "Show %s price"
 msgstr ""
 
 #. translators: %s is the shipping price to be shown after the label, typically "0,00 €".
-#: includes/admin/campos.php:374
+#: includes/admin/campos.php:378
 #, php-format
 msgid "Show %s price after method title."
 msgstr ""
 
-#: includes/admin/campos.php:378
+#: includes/admin/campos.php:382
 #: includes/clases/class-apg-free-shipping-help.php:158
 msgid "Show only APG Free Shipping"
 msgstr ""
 
-#: includes/admin/campos.php:380
+#: includes/admin/campos.php:384
 msgid "Don't show other shipping costs."
 msgstr ""
 
-#: includes/admin/funciones-apg.php:61
+#: includes/admin/funciones-apg.php:60
 #: includes/cuadro-informacion.php:23
 msgid "Make a donation by "
 msgstr ""
 
-#: includes/admin/funciones-apg.php:63
+#: includes/admin/funciones-apg.php:62
 #: includes/cuadro-informacion.php:37
 msgid "Follow us on "
 msgstr ""
 
-#: includes/admin/funciones-apg.php:64
+#: includes/admin/funciones-apg.php:63
 #: includes/cuadro-informacion.php:43
 msgid "More plugins on "
 msgstr ""
 
-#: includes/admin/funciones-apg.php:65
+#: includes/admin/funciones-apg.php:64
 #: includes/cuadro-informacion.php:53
 msgid "Contact us by "
 msgstr ""
 
-#: includes/admin/funciones-apg.php:83
+#: includes/admin/funciones-apg.php:82
 msgid "Settings of "
 msgstr ""
 
-#: includes/admin/funciones-apg.php:83
+#: includes/admin/funciones-apg.php:82
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/funciones-apg.php:84
+#: includes/admin/funciones-apg.php:83
 msgid "Support of "
 msgstr ""
 
-#: includes/admin/funciones-apg.php:84
+#: includes/admin/funciones-apg.php:83
 #: includes/cuadro-informacion.php:59
 msgid "Support"
 msgstr ""
 
-#: includes/admin/funciones-apg.php:105
+#: includes/admin/funciones-apg.php:104
 msgid "<h4>ALERT: 2.0 is a major update</h4>It’s important that you make backups of your <strong>WC - APG Free Shipping</strong> current configuration and configure it again after upgrade.<br /><em>Remember, the current setting is totally incompatible with WooCommerce 2.6 and you'll lose it</em>."
 msgstr ""
 
 #. translators: %s is the plugin name.
-#: includes/admin/funciones-apg.php:132
-#: includes/admin/funciones-apg.php:138
-#: includes/admin/funciones-apg.php:146
-#: includes/admin/funciones-apg.php:160
+#: includes/admin/funciones-apg.php:131
+#: includes/admin/funciones-apg.php:137
+#: includes/admin/funciones-apg.php:145
+#: includes/admin/funciones-apg.php:159
 #: includes/cuadro-informacion.php:69
 #, php-format
 msgid "Please, rate %s:"
 msgstr ""
 
 #. translators: %s is the plugin name.
-#: includes/admin/funciones-apg.php:132
-#: includes/admin/funciones-apg.php:138
-#: includes/admin/funciones-apg.php:146
+#: includes/admin/funciones-apg.php:131
+#: includes/admin/funciones-apg.php:137
+#: includes/admin/funciones-apg.php:145
 msgid "Unknown rating"
 msgstr ""
 
@@ -539,7 +542,7 @@ msgid "how much the customer has to spend. It only counts when the condition abo
 msgstr ""
 
 #: includes/clases/class-apg-free-shipping-help.php:136
-msgid "whether that amount is compared against the total with taxes or without them. Unticked, which is how it comes, taxes are left out."
+msgid "the amount is compared against the cart subtotal as the store displays it. If prices are displayed including taxes, they are always counted; if they are displayed excluding taxes, ticking this adds them before comparing."
 msgstr ""
 
 #: includes/clases/class-apg-free-shipping-help.php:137

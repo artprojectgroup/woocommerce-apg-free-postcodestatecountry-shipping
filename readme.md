@@ -51,7 +51,7 @@ Añade a WooCommerce un envío gratuito basado en el código postal, provincia (
 - Puedes modificar el aviso de envío gratuito con el filtro `apg_free_shipping_notice`.
 - Puedes eliminar el texto previo del tiempo estimado de entrega con el filtro `apg_free_shipping_delivery`.
 - Puedes ocultar el resto de gastos de envío al estar disponible el gasto de envío gratuito configurado.
-- Totalmente compatible con el plugin [WPML](https://wpml.org/?aid=80296&affiliate_key=m66Ss5ps0xoS).
+- Totalmente compatible con los plugins [WPML](https://wpml.org/?aid=80296&affiliate_key=m66Ss5ps0xoS) y [Polylang](https://es.wordpress.org/plugins/polylang/).
 - Ayuda contextual en los ajustes del método de envío, que explica cada opción sin salir de la pantalla.
 
 ### Traducciones
@@ -73,6 +73,8 @@ Añade a WooCommerce un envío gratuito basado en el código postal, provincia (
 En nuestro sitio web oficial puedes obtener más información sobre [**WC - APG Free Shipping**](https://artprojectgroup.es/plugins-para-woocommerce/wc-apg-envio-gratuito).
 
 Tienes la [documentación completa](https://artprojectgroup.es/documentacion/wc-apg-envio-gratuito), con cada ajuste explicado uno a uno.
+
+Y puedes probarlo ya en la [demo](https://demos.artprojectgroup.es/woocommerce-apg-free-postcodestatecountry-shipping/): un WordPress completo que se abre en tu propio navegador, con el plugin ya instalado y configurado.
 
 ### Comentarios
 
@@ -121,6 +123,7 @@ _En ningún caso **Art Project Group** proporciona ningún tipo de soporte técn
 - Corregida la exclusión por atributos: podía parar el carrito con un error fatal en productos simples, no hacía nada con atributos cuyo nombre lleva guiones e ignoraba los atributos de los productos variables que no se usan para variaciones.
 - La exclusión por atributos funciona ya en tiendas traducidas con WPML o Polylang, sea cual sea el idioma del cliente y el de los ajustes.
 - Las exclusiones por rol, categoría, etiqueta, atributo y clase de envío siguen ya la misma lógica que WC - APG Weight Shipping, en una copia propia: con los dos plugins activos, ninguno toca el código, la caché ni los ajustes del otro, y desinstalar éste ya no vacía la caché del otro.
+- La casilla «Shipping (Product category)?» vuelve a mostrar su rótulo y la ayuda de «Including taxes» explica bien cuándo cuenta el IVA.
 - Compatible con WooCommerce 11.3.1.
 
 ### 3.12.1

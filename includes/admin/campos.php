@@ -122,6 +122,7 @@ $campos[ 'categorias_excluidas' ] = [
 ];
 $campos[ 'tipo_categorias' ] = [
     // translators: %s is the name of the product category.
+	'title'				=> sprintf( __( 'Shipping (%s)?', 'woocommerce-apg-free-postcodestatecountry-shipping' ), __( 'Product category', 'woocommerce-apg-free-postcodestatecountry-shipping' ) ),
 	'type'				=> 'checkbox',
     // translators: %s is the plural "product categories".
 	'label'				=> sprintf( __( "Ship only to the %s selected in the previous field.", 'woocommerce-apg-free-postcodestatecountry-shipping' ), __( 'product categories', 'woocommerce-apg-free-postcodestatecountry-shipping' ) ),
