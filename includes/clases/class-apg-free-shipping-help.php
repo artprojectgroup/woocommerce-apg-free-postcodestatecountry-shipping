@@ -61,13 +61,10 @@ class APG_Free_Shipping_Help {
 	/**
 	 * Comprueba que se está editando una instancia de este método de envío.
 	 *
-	 * Los parámetros se leen de la dirección sin nonce porque sólo deciden si se muestra la ayuda:
-	 * no cambian nada ni dan acceso a nada.
-	 *
 	 * @return bool
 	 */
 	private static function es_pantalla_del_metodo() {
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Los parámetros se leen de la dirección sin nonce porque sólo deciden si se muestra la ayuda: no cambian nada ni dan acceso a nada.
 		$pestana   = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
 		$instancia = isset( $_GET['instance_id'] ) ? absint( wp_unslash( $_GET['instance_id'] ) ) : 0;
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended

@@ -5,7 +5,7 @@ Tags: WooCommerce, Shipping, Free Shipping
 Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.13.0
+Stable tag: 3.13.1
 WC requires at least: 5.6
 WC tested up to: 11.3.1
 License: GPLv3 or later
@@ -98,6 +98,8 @@ If you need help to configuring or installing **WC - APG Free Shipping**, **Art 
 2. Screenshot of WC - APG Free Shipping. APG Free Shipping Tab.
 
 == Changelog ==
+= 3.13.1 =
+* Security review of the code, with no changes in how the plugin works.
 = 3.13.0 =
 * New notice that tells the customer how much is left to get free shipping, in the cart and at checkout (blocks and shortcodes), with a configurable text and the `apg_free_shipping_notice` filter. Off by default.
 * Fixed the exclusion by attributes: it could stop the cart with a fatal error on simple products, did nothing with attributes whose name has hyphens, and ignored the attributes of variable products that are not used for variations.
