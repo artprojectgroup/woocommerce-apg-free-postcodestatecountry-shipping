@@ -152,7 +152,7 @@ If you need help to configuring or installing **WC - APG Free Shipping**, **Art 
 * Small fixes.
 = 3.3.0.1 =
 * Small fixes.
-= 3.3 =
+= 3.3.0 =
 * Added the `apg_free_shipping_final_label` filter.
 * Added phpDocs in the code.
 * Small fixes.
@@ -162,7 +162,7 @@ If you need help to configuring or installing **WC - APG Free Shipping**, **Art 
 * Small fixes.
 = 3.2.0.1 =
 * Small fixes.
-= 3.2 =
+= 3.2.0 =
 * Adds support for the Checkout block.
 * Security improvement.
 * General performance enhancement.
@@ -170,9 +170,9 @@ If you need help to configuring or installing **WC - APG Free Shipping**, **Art 
 * Small fixes.
 = 3.1.0.1 =
 * Version 2.8.5 temporarily restored.
-= 3.1 =
+= 3.1.0 =
 * Adds support for the Cart and Checkout blocks.
-= 3.0 =
+= 3.0.0 =
 * Security improvement.
 * General performance enhancement.
 * Full code compliance with WordPress security standards.
@@ -191,7 +191,7 @@ If you need help to configuring or installing **WC - APG Free Shipping**, **Art 
 * Small fixes.
 = 2.8.0.1 = 
 * Small fixes.
-= 2.8 = 
+= 2.8.0 = 
 * Small fixes.
 * Improved performance.
 = 2.7.0.6 = 
@@ -208,7 +208,7 @@ If you need help to configuring or installing **WC - APG Free Shipping**, **Art 
 * Small fixes.
 = 2.7.0.1 = 
 * Small fixes.
-= 2.7 =
+= 2.7.0 =
 * Added option to exclude attributes. **Update sponsored by [YonofumoYovapeo](https://yonofumoyovapeo.com)**.
 * Added `apg_free_shipping_label ` filter.
 * Screenshot updated.
@@ -220,7 +220,7 @@ If you need help to configuring or installing **WC - APG Free Shipping**, **Art 
 * Small fixes.
 = 2.6.0.1 = 
 * Small fixes.
-= 2.6 = 
+= 2.6.0 = 
 * Added option to include taxes in the minimum order amount. **Update sponsored by [Gestazión Comunicación, S.L.](https://www.gestazion.com/)**.
 = 2.5.0.3 = 
 * Small fixes.
@@ -228,7 +228,7 @@ If you need help to configuring or installing **WC - APG Free Shipping**, **Art 
 * Small fixes.
 = 2.5.0.1 = 
 * Small fixes.
-= 2.5 = 
+= 2.5.0 = 
 * Added option to exclude shipping methods from the same shipping zone. **Update sponsored by [YonofumoYovapeo](https://yonofumoyovapeo.com)**.
 = 2.4.1.3 = 
 * Small fixes.
@@ -255,14 +255,14 @@ If you need help to configuring or installing **WC - APG Free Shipping**, **Art 
 * Small fixes in the exclusion of shipping by product categories and tags.
 = 2.4.0.1 = 
 * Small fixes.
-= 2.4 = 
+= 2.4.0 = 
 * Added options to exclude shippings by product categories and tags. **Update sponsored by [YonofumoYovapeo](https://yonofumoyovapeo.com)**.
 * Screenshot updated.
 = 2.3.2 = 
 * Added option to show the price 0 next to the name of the shipping cost. **Update sponsored by [YonofumoYovapeo](https://yonofumoyovapeo.com)**.
 = 2.3.1 = 
 * Small fixes.
-= 2.3 =
+= 2.3.0 =
 * Added support for maximum weight **Update sponsored by [Aviantecnic](https://aviantecnic.shop/)**.
 = 2.2.1.2 = 
 * Small fixes.
@@ -297,11 +297,11 @@ If you need help to configuring or installing **WC - APG Free Shipping**, **Art 
 * Error prevention in My account page.
 = 2.2.0.1 = 
 * Error prevention if WooCommerce is disabled.
-= 2.2 = 
+= 2.2.0 = 
 * Support to hide payment gateways.
 = 2.1.0.1 =
 * Fixed user role key.
-= 2.1 =
+= 2.1.0 =
 * Support to limit free shipping by user roles. **Update sponsored by [**Marketing Paradise**](https://mkparadise.com) and [**Dermoder**](http://dermoder.com)**
 * Support to add a custom image.
 * Support to add the estimated delivery time.
@@ -320,15 +320,15 @@ If you need help to configuring or installing **WC - APG Free Shipping**, **Art 
 * Added support for multiple shipping methods per shipping zone.
 = 2.0.1 =
 * Fixed excluded shipping classes totals control.
-= 2.0 =
+= 2.0.0 =
 * WooCommerce 2.6 fully compatibility. **Note: Not compatible with WooCommerce versions earlier than 2.6.0, including it setting.**
 = 1.1.1 =
 * Fixed WooCommerce 2.6.1 compatibility error.
-= 1.1 =
+= 1.1.0 =
 * New interface and management function to add additional free shipping.
 * New screenshot.
 * Updated translations.
-= 1.0 =
+= 1.0.0 =
 * Updated support links and small updates.
 = 0.9.2.4 =
 * Portuguese translation by [**Álvaro Góis dos Santos**](http://www.efeitoavestruz.pt).
@@ -356,41 +356,41 @@ If you need help to configuring or installing **WC - APG Free Shipping**, **Art 
 = 0.9.1 =
 * Fixed bug that caused the free shipping to not work when no restriction is selected.
 * Fixed links error.
-= 0.9 =
+= 0.9.0 =
 * Fixed internal errors that appeared when you install the plugin and have no initial configuration.
 * Changing the internal structure of the plug to fit WordPress standards.
-= 0.8 =
+= 0.8.0 =
 * Support to limit free shipping by shipping classes.
 = 0.7.1.1 =
 * Changing the URL of the plugin in Art Project Group.
 = 0.7.1 =
 * Fixed bug that erased all settings with plugin deactivation.
 * Minor fix that prevents an error when collecting information about the plugin.
-= 0.7 =
+= 0.7.0 =
 * Fixed error with country/countries control.
 = 0.6.2 =
 * Donation link update.
 = 0.6.1 =
 * Minor fix that prevents an error when collecting information about the plugin.
-= 0.6 =
+= 0.6.0 =
 * Added cache for external data.
 * Updated donation button and link.
 = 0.5.1 =
 * Updated Settings link.
-= 0.5 =
+= 0.5.0 =
 * Update code to be 100% compatible with the latest version of WooCommerce. **Note: Not compatible with WooCommerce versions earlier than 2.1.0.**
-= 0.4 =
+= 0.4.0 =
 * Added new option that hides other shippings when it's available.
 * Fixed bug caused by no group set.
-= 0.3 =
+= 0.3.0 =
 * New feature to clean database with uninstallation.
 = 0.2.2 =
 * Added error showed with empty fields.
 = 0.2.1 =
 * Replace external image by local image.
-= 0.2 =
+= 0.2.0 =
 * Updated style sheets with new WordPress style.
-= 0.1 =
+= 0.1.0 =
 * Initial version.
 
 == Upgrade Notice ==

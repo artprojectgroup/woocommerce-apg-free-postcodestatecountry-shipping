@@ -198,7 +198,7 @@ _En ningún caso **Art Project Group** proporciona ningún tipo de soporte técn
 
 - Pequeños arreglos.
 
-### 3.3
+### 3.3.0
 
 - Añadido el filtro `apg_free_shipping_final_label`.
 - Añadidos los phpDocs en el código.
@@ -216,7 +216,7 @@ _En ningún caso **Art Project Group** proporciona ningún tipo de soporte técn
 
 - Pequeños arreglos.
 
-### 3.2
+### 3.2.0
 
 - Añade soporte al Bloque de Finalizar compra.
 - Mejora de la seguridad.
@@ -228,11 +228,11 @@ _En ningún caso **Art Project Group** proporciona ningún tipo de soporte técn
 
 - Versión 2.8.5 temporalmente restablecida.
 
-### 3.1
+### 3.1.0
 
 - Añade soporte a los bloques Carrito y Bloque de Finalizar compra.
 
-### 3.0
+### 3.0.0
 
 - Mejora de la seguridad.
 - Mejora de rendimiento general.
@@ -267,7 +267,7 @@ _En ningún caso **Art Project Group** proporciona ningún tipo de soporte técn
 
 - Pequeños arreglos.
 
-### 2.8
+### 2.8.0
 
 - Pequeños arreglos.
 - Mejora del rendimiento.
@@ -298,7 +298,7 @@ _En ningún caso **Art Project Group** proporciona ningún tipo de soporte técn
 
 - Pequeños arreglos.
 
-### 2.7
+### 2.7.0
 
 - Añadida opción para excluir el envío por atributos. **Actualización patrocinada por [YonofumoYovapeo](https://yonofumoyovapeo.com)**.
 - Añadido filtro `apg_free_shipping_label`.
@@ -320,7 +320,7 @@ _En ningún caso **Art Project Group** proporciona ningún tipo de soporte técn
 
 - Pequeños arreglos.
 
-### 2.6
+### 2.6.0
 
 - Añadida opción para incluir los impuestos en el importe mínimo del pedido. **Actualización patrocinada por [Gestazión Comunicación, S.L.](https://www.gestazion.com/)**.
 
@@ -336,7 +336,7 @@ _En ningún caso **Art Project Group** proporciona ningún tipo de soporte técn
 
 - Pequeños arreglos.
 
-### 2.5
+### 2.5.0
 
 - Añadida opción para excluir métodos de envío de la misma zona de envío. **Actualización patrocinada por [YonofumoYovapeo](https://yonofumoyovapeo.com)**.
 
@@ -389,7 +389,7 @@ _En ningún caso **Art Project Group** proporciona ningún tipo de soporte técn
 
 - Pequeños arreglos.
 
-### 2.4
+### 2.4.0
 
 - Añadidas opciones para excluir el envío por categorías y etiquetas de producto. **Actualización patrocinada por [YonofumoYovapeo](https://yonofumoyovapeo.com)**.
 - Actualización de captura de pantalla.
@@ -402,7 +402,7 @@ _En ningún caso **Art Project Group** proporciona ningún tipo de soporte técn
 
 - Pequeños arreglos.
 
-### 2.3
+### 2.3.0
 
 - Añadido soporte para peso máximo. **Actualización patrocinada por [Aviantecnic](https://aviantecnic.shop/)**.
 
@@ -469,7 +469,7 @@ _En ningún caso **Art Project Group** proporciona ningún tipo de soporte técn
 
 - Prevención de error en caso de estar desactivado WooCommerce.
 
-### 2.2
+### 2.2.0
 
 - Soporte para ocultar medios de pago.
 
@@ -477,7 +477,7 @@ _En ningún caso **Art Project Group** proporciona ningún tipo de soporte técn
 
 - Arreglo de error en la clave de rol de usuario.
 
-### 2.1
+### 2.1.0
 
 - Soporte de roles de usuario para no realizar envíos gratuitos. **Actualización patrocinada por [**Marketing Paradise**](https://mkparadise.com) y [**Dermoder**](http://dermoder.com)**.
 - Soporte para añadir imagen personalizada.
@@ -512,7 +512,7 @@ _En ningún caso **Art Project Group** proporciona ningún tipo de soporte técn
 
 - Corregido el control de totales de clases de envío excluidas.
 
-### 2.0
+### 2.0.0
 
 - Compatibilidad completa con WooCommerce 2.6. **Nota: No es compatible con versiones anteriores a 2.6.0, tampoco su configuración.**
 
@@ -520,13 +520,13 @@ _En ningún caso **Art Project Group** proporciona ningún tipo de soporte técn
 
 - Arreglo de error de compatibilidad con WooCommerce 2.6.1.
 
-### 1.1
+### 1.1.0
 
 - Nueva interfaz y función de gestión para añadir gastos de envío gratuitos adicionales.
 - Nueva captura de pantalla.
 - Actualización de las traducciones.
 
-### 1.0
+### 1.0.0
 
 - Actualización de enlaces de soporte y pequeñas actualizaciones.
 
@@ -576,12 +576,12 @@ _En ningún caso **Art Project Group** proporciona ningún tipo de soporte técn
 - Arreglo de error que hacía que el envío gratuito no funcionara cuando no se seleccionaba ninguna restricción.
 - Arreglo de error en los enlaces.
 
-### 0.9
+### 0.9.0
 
 - Eliminación de errores internos que aparecían al instalar el plugin sin configuración inicial.
 - Modificación de la estructura interna del plugin para ajustarse a los estándares de WordPress.
 
-### 0.8
+### 0.8.0
 
 - Soporte de clases de envío para no realizar envíos gratuitos.
 
@@ -594,7 +594,7 @@ _En ningún caso **Art Project Group** proporciona ningún tipo de soporte técn
 - Arreglo de error que borraba toda la configuración al desactivar el plugin.
 - Corrección menor que evita la aparición de un código de error al recopilar información sobre el plugin.
 
-### 0.7
+### 0.7.0
 
 - Arreglo de error en el control del país/países.
 
@@ -606,7 +606,7 @@ _En ningún caso **Art Project Group** proporciona ningún tipo de soporte técn
 
 - Corrección menor que evita la aparición de un código de error al recopilar información sobre el plugin.
 
-### 0.6
+### 0.6.0
 
 - Añadida caché para los datos externos.
 - Cambio del botón y enlace de donación.
@@ -615,16 +615,16 @@ _En ningún caso **Art Project Group** proporciona ningún tipo de soporte técn
 
 - Actualización del enlace de Ajustes.
 
-### 0.5
+### 0.5.0
 
 - Actualización del código para que sea 100% compatible con la última versión de WooCommerce. **Ojo: No es compatible con versiones anteriores a WooCommerce 2.1.0.**
 
-### 0.4
+### 0.4.0
 
 - Añadida nueva opción que oculta el resto de gastos de envío al estar disponible.
 - Arreglo de error que hacía que no funcionara si no se había configurado ningún grupo.
 
-### 0.3
+### 0.3.0
 
 - Añadida nueva función que limpia la base de datos al desinstalar el plugin.
 
@@ -636,11 +636,11 @@ _En ningún caso **Art Project Group** proporciona ningún tipo de soporte técn
 
 - Eliminación de imagen externa por otra local.
 
-### 0.2
+### 0.2.0
 
 - Actualización de las hojas de estilo acorde al nuevo estilo de WordPress.
 
-### 0.1
+### 0.1.0
 
 - Versión inicial.
 
