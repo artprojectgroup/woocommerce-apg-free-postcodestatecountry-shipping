@@ -15,8 +15,7 @@
 // Igual no deberías poder abrirme.
 defined( 'ABSPATH' ) || exit;
 
-// Este fichero se incluye dentro de init_form_fields(): sus variables son locales del método, no globales.
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Este fichero se incluye dentro de init_form_fields(): sus variables son locales del método, no globales.
 
 $this->apg_free_shipping_obtiene_datos( true ); // Recoge los datos (modo campos).
 $apg_ajax_nonce = wp_create_nonce( 'apg_ajax_terms' );

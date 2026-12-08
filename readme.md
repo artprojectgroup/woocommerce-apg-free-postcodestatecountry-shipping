@@ -11,7 +11,7 @@ Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.4
 
-Stable tag: 3.13.1
+Stable tag: 3.13.2
 WC requires at least: 5.6
 
 WC tested up to: 11.3.1
@@ -117,6 +117,9 @@ Si necesitas ayuda para configurar o instalar **WC - APG Free Shipping**, **Art 
 _En ningún caso **Art Project Group** proporciona ningún tipo de soporte técnico gratuito._
 
 ## Changelog
+
+### 3.13.2
+- Limpieza interna del código, sin cambios en el funcionamiento del plugin.
 
 ### 3.13.1
 - Revisión de seguridad del código, sin cambios en el funcionamiento del plugin.

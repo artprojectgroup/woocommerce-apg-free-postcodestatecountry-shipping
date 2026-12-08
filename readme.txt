@@ -5,7 +5,7 @@ Tags: WooCommerce, Shipping, Free Shipping
 Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.13.1
+Stable tag: 3.13.2
 WC requires at least: 5.6
 WC tested up to: 11.3.1
 License: GPLv3 or later
@@ -98,6 +98,8 @@ If you need help to configuring or installing **WC - APG Free Shipping**, **Art 
 2. Screenshot of WC - APG Free Shipping. APG Free Shipping Tab.
 
 == Changelog ==
+= 3.13.2 =
+* Internal code cleanup, with no changes in how the plugin works.
 = 3.13.1 =
 * Security review of the code, with no changes in how the plugin works.
 = 3.13.0 =
